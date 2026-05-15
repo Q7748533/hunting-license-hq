@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hunting License HQ - Complete Guide to Hunting Licenses in All 50 States</title>
+    <meta name="description" content="Your complete guide to hunting licenses in all 50 US states. Compare costs, check requirements, and find where to apply. Updated for 2026 hunting season.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2d5016;
+            --primary-light: #4a7c28;
+            --primary-dark: #1a3009;
+            --accent: #c8a951;
+            --bg: #f8f6f0;
+            --card: #ffffff;
+            --text: #1a1a1a;
+            --text-secondary: #6b7280;
+            --border: #e5e1d8;
+            --radius: 12px;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-lg: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* Header */
+        header {
+            background: var(--primary-dark);
+            color: white;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 20px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        nav { display: flex; gap: 24px; }
+
+        nav a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover { color: white; }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: white;
+            padding: 60px 0 80px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .search-box {
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 16px 20px 16px 48px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            outline: none;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .search-box .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: var(--text-secondary);
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            margin-top: 8px;
+            display: none;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .search-results.active { display: block; }
+
+        .search-result-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .search-result-item:hover { background: #f0f0f0; }
+
+        .search-result-item:last-child { border-bottom: none; }
+
+        .search-result-item .state-name { font-weight: 600; }
+
+        .search-result-item .state-price {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item { text-align: center; }
+
+        .stat-item .stat-num {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .stat-item .stat-label {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        /* Section */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            font-size: 15px;
+        }
+
+        /* Quick Guides */
+        .guides-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .guide-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 24px;
+            text-decoration: none;
+            color: var(--text);
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+
+        .guide-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+            transform: translateY(-2px);
+        }
+
+        .guide-card .guide-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .guide-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .guide-card p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* States Grid */
+        .states-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 10px;
+        }
+
+        .state-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.15s;
+        }
+
+        .state-link:hover {
+            border-color: var(--primary);
+            background: #f0f7e8;
+        }
+
+        .state-link .state-abbr {
+            background: var(--primary);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            min-width: 28px;
+            text-align: center;
+        }
+
+        /* Comparison Table */
+        .comparison-section {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 32px;
+            border: 1px solid var(--border);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .comparison-table th {
+            background: var(--primary);
+            color: white;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .comparison-table th:first-child { border-radius: 8px 0 0 0; }
+        .comparison-table th:last-child { border-radius: 0 8px 0 0; }
+
+        .comparison-table td {
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-table tr:hover td { background: #f8f9f5; }
+
+        .comparison-table .price {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .comparison-table a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .comparison-table a:hover { text-decoration: underline; }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-radius: var(--radius);
+            padding: 48px;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .cta-section p {
+            opacity: 0.9;
+            margin-bottom: 24px;
+            font-size: 16px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--primary-dark);
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        .cta-btn:hover { transform: scale(1.05); }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: rgba(255,255,255,0.7);
+            padding: 40px 0;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        footer a { color: var(--accent); text-decoration: none; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 28px; }
+            .hero p { font-size: 15px; }
+            .stats { gap: 24px; }
+            .stat-item .stat-num { font-size: 22px; }
+            nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .states-grid { grid-template-columns: repeat(2, 1fr); }
+            .comparison-section { padding: 16px; overflow-x: auto; }
+            .comparison-table { min-width: 500px; }
+            .cta-section { padding: 32px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-inner">
+        <a href="/" class="logo">
+            <div class="logo-icon">&#x1F3C6;</div>
+            Hunting License HQ
+        </a>
+        <nav>
+            <a href="#states">All States</a>
+            <a href="guides/how-to-get-hunting-license.html">How To Get</a>
+            <a href="cost-comparison.html">Cost Comparison</a>
+            <a href="guides/hunter-education-course.html">Hunter Ed</a>
+        </nav>
+        <button class="mobile-menu-btn" onclick="document.querySelector('nav').style.display=document.querySelector('nav').style.display==='flex'?'none':'flex'">&#9776;</button>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h1>Your Complete Guide to<br>Hunting Licenses in All 50 States</h1>
+        <p>Compare costs, check requirements, and find where to apply. Everything you need to hunt legally in any U.S. state.</p>
+        <div class="search-box">
+            <span class="search-icon">&#x1F50D;</span>
+            <input type="text" id="stateSearch" placeholder="Search your state (e.g., Texas, Montana...)" autocomplete="off">
+            <div class="search-results" id="searchResults"></div>
+        </div>
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-num">50</div>
+                <div class="stat-label">States Covered</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">200+</div>
+                <div class="stat-label">License Types</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">15.9M</div>
+                <div class="stat-label">Licensed Hunters (2024)</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Quick Guides</h2>
+        <p class="section-subtitle">Everything you need to know before buying your hunting license</p>
+        <div class="guides-grid">
+            <a href="guides/how-to-get-hunting-license.html" class="guide-card">
+                <div class="guide-icon">&#x1F4DD;</div>
+                <h3>How to Get a Hunting License</h3>
+                <p>Step-by-step guide for first-time hunters in any state</p>
+            </a>
+            <a href="cost-comparison.html" class="guide-card">
+                <div class="guide-icon">&#x1F4B0;</div>
+                <h3>License Cost by State</h3>
+                <p>Compare resident and non-resident fees across all 50 states</p>
+            </a>
+            <a href="guides/resident-vs-non-resident.html" class="guide-card">
+                <div class="guide-icon">&#x1F3E0;</div>
+                <h3>Resident vs Non-Resident</h3>
+                <p>Understand the price difference and eligibility rules</p>
+            </a>
+            <a href="guides/hunter-education-course.html" class="guide-card">
+                <div class="guide-icon">&#x1F393;</div>
+                <h3>Hunter Education Course</h3>
+                <p>Find approved courses and certification requirements</p>
+            </a>
+            <a href="guides/hunting-license-age-requirements.html" class="guide-card">
+                <div class="guide-icon">&#x1F9D2;</div>
+                <h3>Age Requirements by State</h3>
+                <p>Minimum ages, youth licenses, and supervision rules</p>
+            </a>
+            <a href="guides/free-hunting-license.html" class="guide-card">
+                <div class="guide-icon">&#x1F381;</div>
+                <h3>Free Hunting Licenses</h3>
+                <p>States offering free or discounted licenses for youth, seniors, veterans</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="states" style="background: white;">
+    <div class="container">
+        <h2 class="section-title">Find Your State</h2>
+        <p class="section-subtitle">Select your state to view license costs, requirements, and how to apply</p>
+        <div class="states-grid" id="statesGrid"></div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Top 10 States by License Cost</h2>
+        <p class="section-subtitle">Non-resident annual license fees - from most to least expensive</p>
+        <div class="comparison-section">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>State</th>
+                        <th>Resident</th>
+                        <th>Non-Resident</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody id="topCostTable"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="cta-section">
+            <h2>Ready to Start Hunting?</h2>
+            <p>Find your state's license requirements and apply online in minutes.</p>
+            <a href="#states" class="cta-btn">Find Your State License</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Hunting License HQ. All information is for reference only. Always verify with your state wildlife agency.</p>
+        <p style="margin-top: 8px;">
+            <a href="guides/how-to-get-hunting-license.html">How To Get</a> |
+            <a href="cost-comparison.html">Cost Comparison</a> |
+            <a href="guides/hunter-education-course.html">Hunter Ed</a>
+        </p>
+    </div>
+</footer>
+
+<script>
+const states = [
+    { name: "Alabama", abbr: "AL", resident: "$34.35", nonResident: "$101.00", slug: "alabama" },
+    { name: "Alaska", abbr: "AK", resident: "$45.00", nonResident: "$160.00", slug: "alaska" },
+    { name: "Arizona", abbr: "AZ", resident: "$37.00", nonResident: "$161.00", slug: "arizona" },
+    { name: "Arkansas", abbr: "AR", resident: "$10.50", nonResident: "$150.00", slug: "arkansas" },
+    { name: "California", abbr: "CA", resident: "$64.82", nonResident: "$178.20", slug: "california" },
+    { name: "Colorado", abbr: "CO", resident: "$38.49", nonResident: "$101.64", slug: "colorado" },
+    { name: "Connecticut", abbr: "CT", resident: "$19.00", nonResident: "$75.00", slug: "connecticut" },
+    { name: "Delaware", abbr: "DE", resident: "$39.50", nonResident: "$119.50", slug: "delaware" },
+    { name: "Florida", abbr: "FL", resident: "$17.00", nonResident: "$126.50", slug: "florida" },
+    { name: "Georgia", abbr: "GA", resident: "$15.00", nonResident: "$160.00", slug: "georgia" },
+    { name: "Hawaii", abbr: "HI", resident: "$10.00", nonResident: "$115.00", slug: "hawaii" },
+    { name: "Idaho", abbr: "ID", resident: "$15.75", nonResident: "$208.00", slug: "idaho" },
+    { name: "Illinois", abbr: "IL", resident: "$12.50", nonResident: "$150.00", slug: "illinois" },
+    { name: "Indiana", abbr: "IN", resident: "$20.00", nonResident: "$120.00", slug: "indiana" },
+    { name: "Iowa", abbr: "IA", resident: "$22.00", nonResident: "$128.00", slug: "iowa" },
+    { name: "Kansas", abbr: "KS", resident: "$27.50", nonResident: "$152.50", slug: "kansas" },
+    { name: "Kentucky", abbr: "KY", resident: "$28.54", nonResident: "$130.00", slug: "kentucky" },
+    { name: "Louisiana", abbr: "LA", resident: "$20.00", nonResident: "$150.00", slug: "louisiana" },
+    { name: "Maine", abbr: "ME", resident: "$26.00", nonResident: "$115.00", slug: "maine" },
+    { name: "Maryland", abbr: "MD", resident: "$35.00", nonResident: "$120.00", slug: "maryland" },
+    { name: "Massachusetts", abbr: "MA", resident: "$40.00", nonResident: "$115.00", slug: "massachusetts" },
+    { name: "Michigan", abbr: "MI", resident: "$15.00", nonResident: "$151.00", slug: "michigan" },
+    { name: "Minnesota", abbr: "MN", resident: "$24.00", nonResident: "$138.00", slug: "minnesota" },
+    { name: "Mississippi", abbr: "MS", resident: "$36.00", nonResident: "$200.00", slug: "mississippi" },
+    { name: "Missouri", abbr: "MO", resident: "$13.00", nonResident: "$127.00", slug: "missouri" },
+    { name: "Montana", abbr: "MT", resident: "$10.00", nonResident: "$350.00+", slug: "montana" },
+    { name: "Nebraska", abbr: "NE", resident: "$23.00", nonResident: "$133.00", slug: "nebraska" },
+    { name: "Nevada", abbr: "NV", resident: "$38.00", nonResident: "$170.00", slug: "nevada" },
+    { name: "New Hampshire", abbr: "NH", resident: "$32.00", nonResident: "$102.00", slug: "new-hampshire" },
+    { name: "New Jersey", abbr: "NJ", resident: "$27.50", nonResident: "$127.50", slug: "new-jersey" },
+    { name: "New Mexico", abbr: "NM", resident: "$25.00", nonResident: "$145.00", slug: "new-mexico" },
+    { name: "New York", abbr: "NY", resident: "$22.00", nonResident: "$100.00", slug: "new-york" },
+    { name: "North Carolina", abbr: "NC", resident: "$30.00", nonResident: "$100.00", slug: "north-carolina" },
+    { name: "North Dakota", abbr: "ND", resident: "$20.00", nonResident: "$145.00", slug: "north-dakota" },
+    { name: "Ohio", abbr: "OH", resident: "$19.00", nonResident: "$125.00", slug: "ohio" },
+    { name: "Oklahoma", abbr: "OK", resident: "$25.00", nonResident: "$151.00", slug: "oklahoma" },
+    { name: "Oregon", abbr: "OR", resident: "$31.50", nonResident: "$139.50", slug: "oregon" },
+    { name: "Pennsylvania", abbr: "PA", resident: "$20.90", nonResident: "$101.90", slug: "pennsylvania" },
+    { name: "Rhode Island", abbr: "RI", resident: "$24.00", nonResident: "$84.00", slug: "rhode-island" },
+    { name: "South Carolina", abbr: "SC", resident: "$25.00", nonResident: "$100.00", slug: "south-carolina" },
+    { name: "South Dakota", abbr: "SD", resident: "$22.00", nonResident: "$127.00", slug: "south-dakota" },
+    { name: "Tennessee", abbr: "TN", resident: "$30.00", nonResident: "$100.00", slug: "tennessee" },
+    { name: "Texas", abbr: "TX", resident: "$25.00", nonResident: "$315.00", slug: "texas" },
+    { name: "Utah", abbr: "UT", resident: "$28.00", nonResident: "$130.00", slug: "utah" },
+    { name: "Vermont", abbr: "VT", resident: "$28.00", nonResident: "$124.00", slug: "vermont" },
+    { name: "Virginia", abbr: "VA", resident: "$23.00", nonResident: "$111.00", slug: "virginia" },
+    { name: "Washington", abbr: "WA", resident: "$48.40", nonResident: "$207.60", slug: "washington" },
+    { name: "West Virginia", abbr: "WV", resident: "$19.00", nonResident: "$109.00", slug: "west-virginia" },
+    { name: "Wisconsin", abbr: "WI", resident: "$24.00", nonResident: "$160.00", slug: "wisconsin" },
+    { name: "Wyoming", abbr: "WY", resident: "$12.00", nonResident: "$202.00", slug: "wyoming" }
+];
+
+// Render states grid
+const grid = document.getElementById('statesGrid');
+grid.innerHTML = states.map(s => `
+    <a href="states/${s.slug}-hunting-license.html" class="state-link">
+        <span class="state-abbr">${s.abbr}</span>
+        ${s.name}
+    </a>
+`).join('');
+
+// Render top cost table
+const topCost = [...states].sort((a, b) => {
+    const aNum = parseFloat(b.nonResident.replace(/[^0-9.]/g, '')) || 0;
+    const bNum = parseFloat(a.nonResident.replace(/[^0-9.]/g, '')) || 0;
+    return bNum - aNum;
+}).slice(0, 10);
+
+const topTable = document.getElementById('topCostTable');
+topTable.innerHTML = topCost.map((s, i) => `
+    <tr>
+        <td>${i + 1}</td>
+        <td><strong>${s.name}</strong></td>
+        <td>${s.resident}</td>
+        <td class="price">${s.nonResident}</td>
+        <td><a href="states/${s.slug}-hunting-license.html">View Details &rarr;</a></td>
+    </tr>
+`).join('');
+
+// Search functionality
+const searchInput = document.getElementById('stateSearch');
+const searchResults = document.getElementById('searchResults');
+
+searchInput.addEventListener('input', function() {
+    const q = this.value.toLowerCase().trim();
+    if (q.length < 1) {
+        searchResults.classList.remove('active');
+        return;
+    }
+    const filtered = states.filter(s =>
+        s.name.toLowerCase().includes(q) || s.abbr.toLowerCase().includes(q)
+    );
+    if (filtered.length === 0) {
+        searchResults.innerHTML = '<div style="padding:16px;text-align:center;color:#6b7280;">No states found</div>';
+    } else {
+        searchResults.innerHTML = filtered.map(s => `
+            <a href="states/${s.slug}-hunting-license.html" class="search-result-item">
+                <span class="state-name">${s.name} (${s.abbr})</span>
+                <span class="state-price">From ${s.resident}</span>
+            </a>
+        `).join('');
+    }
+    searchResults.classList.add('active');
+});
+
+document.addEventListener('click', function(e) {
+    if (!e.target.closest('.search-box')) {
+        searchResults.classList.remove('active');
+    }
+});
+</script>
+
+</body>
+</html>

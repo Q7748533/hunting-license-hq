@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hunting License Cost Comparison 2026 - All 50 States | Hunting License HQ</title>
+    <meta name="description" content="Compare hunting license costs across all 50 US states. See resident vs non-resident fees, find the cheapest and most expensive states for hunting licenses in 2026.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #2d5016; --primary-light: #4a7c28; --primary-dark: #1a3009; --accent: #c8a951; --bg: #f8f6f0; --card: #ffffff; --text: #1a1a1a; --text-secondary: #6b7280; --border: #e5e1d8; --radius: 12px; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        header { background: var(--primary-dark); color: white; padding: 16px 0; position: sticky; top: 0; z-index: 100; }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; }
+        .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; text-decoration: none; color: white; }
+        .logo-icon { width: 36px; height: 36px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+        nav { display: flex; gap: 24px; }
+        nav a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 14px; font-weight: 500; }
+        nav a:hover { color: white; }
+        .mobile-menu-btn { display: none; background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
+        .breadcrumb { padding: 16px 0; font-size: 13px; color: var(--text-secondary); }
+        .breadcrumb a { color: var(--primary); text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .page-header { margin-bottom: 32px; }
+        .page-header h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; }
+        .page-header p { color: var(--text-secondary); }
+        .summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px; }
+        .summary-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; text-align: center; }
+        .summary-card .label { font-size: 12px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; }
+        .summary-card .value { font-size: 28px; font-weight: 800; color: var(--primary); margin: 4px 0; }
+        .summary-card .value.high { color: #dc2626; }
+        .summary-card .value.low { color: #16a34a; }
+        .summary-card .note { font-size: 12px; color: var(--text-secondary); }
+        .filter-bar { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+        .filter-btn { padding: 8px 16px; border: 1px solid var(--border); border-radius: 20px; background: var(--card); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+        .filter-btn:hover, .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .table-container { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+        .comparison-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .comparison-table th { background: var(--primary); color: white; padding: 12px 16px; text-align: left; font-weight: 600; font-size: 13px; position: sticky; top: 0; cursor: pointer; user-select: none; }
+        .comparison-table th:hover { background: var(--primary-light); }
+        .comparison-table th .sort-icon { margin-left: 4px; font-size: 10px; }
+        .comparison-table td { padding: 10px 16px; border-bottom: 1px solid var(--border); }
+        .comparison-table tr:hover td { background: #f0f7e8; }
+        .comparison-table .state-name { font-weight: 600; }
+        .comparison-table .price { font-weight: 600; }
+        .comparison-table .price.resident { color: var(--primary); }
+        .comparison-table .price.non-resident { color: #92400e; }
+        .comparison-table a { color: var(--primary); text-decoration: none; font-weight: 500; }
+        .comparison-table a:hover { text-decoration: underline; }
+        .comparison-table .diff { font-size: 12px; color: var(--text-secondary); }
+        .chart-section { margin: 32px 0; }
+        .chart-bar { display: flex; align-items: center; margin-bottom: 8px; }
+        .chart-bar .label { width: 120px; font-size: 13px; font-weight: 500; text-align: right; padding-right: 12px; }
+        .chart-bar .bar { height: 24px; border-radius: 4px; display: flex; align-items: center; padding-left: 8px; font-size: 11px; color: white; font-weight: 600; min-width: 40px; }
+        .chart-bar .bar.resident { background: var(--primary); }
+        .chart-bar .bar.non-resident { background: #92400e; }
+        .content-section { margin: 32px 0; }
+        .content-section h2 { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+        .content-section p { margin-bottom: 12px; color: #374151; }
+        .highlight-box { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 16px; border-radius: 0 8px 8px 0; margin: 16px 0; }
+        .highlight-box p { margin: 0; color: #1e40af; }
+        footer { background: var(--primary-dark); color: rgba(255,255,255,0.7); padding: 32px 0; text-align: center; font-size: 13px; margin-top: 48px; }
+        footer a { color: var(--accent); text-decoration: none; }
+        @media (max-width: 768px) {
+            .page-header h1 { font-size: 24px; }
+            nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .table-container { overflow-x: auto; }
+            .comparison-table { min-width: 600px; }
+            .summary-cards { grid-template-columns: repeat(2, 1fr); }
+            .chart-bar .label { width: 80px; font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container header-inner">
+        <a href="index.html" class="logo"><div class="logo-icon">&#x1F3C6;</div> Hunting License HQ</a>
+        <nav><a href="index.html#states">All States</a><a href="guides/how-to-get-hunting-license.html">How To Get</a><a href="cost-comparison.html">Cost Comparison</a></nav>
+        <button class="mobile-menu-btn" onclick="document.querySelector('nav').style.display=document.querySelector('nav').style.display==='flex'?'none':'flex'">&#9776;</button>
+    </div>
+</header>
+<div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Hunting License Cost Comparison</div>
+    <div class="page-header">
+        <h1>Hunting License Cost Comparison 2026</h1>
+        <p>Compare resident and non-resident hunting license fees across all 50 states</p>
+    </div>
+
+    <div class="summary-cards">
+        <div class="summary-card">
+            <div class="label">Cheapest Resident</div>
+            <div class="value low">$10</div>
+            <div class="note">Montana, Arkansas, Hawaii</div>
+        </div>
+        <div class="summary-card">
+            <div class="label">Most Expensive Resident</div>
+            <div class="value high">$64.82</div>
+            <div class="note">California</div>
+        </div>
+        <div class="summary-card">
+            <div class="label">Cheapest Non-Resident</div>
+            <div class="value low">$75</div>
+            <div class="note">Connecticut</div>
+        </div>
+        <div class="summary-card">
+            <div class="label">Most Expensive Non-Resident</div>
+            <div class="value high">$800+</div>
+            <div class="note">Montana (with elk tag)</div>
+        </div>
+    </div>
+
+    <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterTable('all')">All States</button>
+        <button class="filter-btn" onclick="filterTable('cheap')">Under $25</button>
+        <button class="filter-btn" onclick="filterTable('mid')">$25 - $50</button>
+        <button class="filter-btn" onclick="filterTable('expensive')">Over $50</button>
+    </div>
+
+    <div class="table-container">
+        <table class="comparison-table" id="costTable">
+            <thead>
+                <tr>
+                    <th onclick="sortTable(0)">State <span class="sort-icon">&#x25B2;</span></th>
+                    <th onclick="sortTable(1)">Resident <span class="sort-icon">&#x25B2;</span></th>
+                    <th onclick="sortTable(2)">Non-Resident <span class="sort-icon">&#x25B2;</span></th>
+                    <th onclick="sortTable(3)">Price Diff <span class="sort-icon">&#x25B2;</span></th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody id="costTableBody"></tbody>
+        </table>
+    </div>
+
+    <div class="chart-section">
+        <h2 style="font-size:22px;font-weight:700;margin-bottom:16px;">Top 10 Most Expensive Non-Resident Licenses</h2>
+        <div id="topChart"></div>
+    </div>
+
+    <div class="content-section">
+        <h2>Why Do License Costs Vary So Much?</h2>
+        <p>Hunting license fees vary dramatically between states due to several factors:</p>
+        <ul style="margin:12px 0 12px 24px;">
+            <li><strong>Wildlife Management Costs:</strong> States with larger wildlife populations spend more on conservation</li>
+            <li><strong>Resident Subsidy:</strong> Many states keep resident fees low and charge non-residents more to subsidize local hunters</li>
+            <li><strong>Demand:</strong> States with trophy deer or elk herds can charge premium prices</li>
+            <li><strong>Land Access:</strong> States with more public land often have lower fees</li>
+        </ul>
+        <div class="highlight-box"><p><strong>Money-Saving Tip:</strong> If you hunt in multiple states, consider getting a resident license in a state with low fees and good hunting. Some states offer residency after just 6 months.</p></div>
+    </div>
+
+    <div class="content-section">
+        <h2>Additional Costs to Consider</h2>
+        <p>Base license fees are just the starting point. Most hunters also need:</p>
+        <ul style="margin:12px 0 12px 24px;">
+            <li><strong>Species Tags:</strong> Deer, elk, turkey, etc. (can add $20-$800+)</li>
+            <li><strong>Hunter Education:</strong> $15-25 one-time fee</li>
+            <li><strong>Permits:</strong> Antlerless deer, muzzleloader, archery permits</li>
+            <li><strong>Land Access Fees:</strong> Private land access or lease costs</li>
+        </ul>
+    </div>
+</div>
+<footer><div class="container"><p>&copy; 2026 Hunting License HQ. All information is for reference only. Always verify with your state wildlife agency.</p></div></footer>
+
+<script>
+const states = [
+    { name: "Alabama", abbr: "AL", resident: 34.35, nonResident: 101.00, slug: "alabama" },
+    { name: "Alaska", abbr: "AK", resident: 45.00, nonResident: 160.00, slug: "alaska" },
+    { name: "Arizona", abbr: "AZ", resident: 37.00, nonResident: 161.00, slug: "arizona" },
+    { name: "Arkansas", abbr: "AR", resident: 10.50, nonResident: 150.00, slug: "arkansas" },
+    { name: "California", abbr: "CA", resident: 64.82, nonResident: 178.20, slug: "california" },
+    { name: "Colorado", abbr: "CO", resident: 38.49, nonResident: 101.64, slug: "colorado" },
+    { name: "Connecticut", abbr: "CT", resident: 19.00, nonResident: 75.00, slug: "connecticut" },
+    { name: "Delaware", abbr: "DE", resident: 39.50, nonResident: 119.50, slug: "delaware" },
+    { name: "Florida", abbr: "FL", resident: 17.00, nonResident: 126.50, slug: "florida" },
+    { name: "Georgia", abbr: "GA", resident: 15.00, nonResident: 160.00, slug: "georgia" },
+    { name: "Hawaii", abbr: "HI", resident: 10.00, nonResident: 115.00, slug: "hawaii" },
+    { name: "Idaho", abbr: "ID", resident: 15.75, nonResident: 208.00, slug: "idaho" },
+    { name: "Illinois", abbr: "IL", resident: 12.50, nonResident: 150.00, slug: "illinois" },
+    { name: "Indiana", abbr: "IN", resident: 20.00, nonResident: 120.00, slug: "indiana" },
+    { name: "Iowa", abbr: "IA", resident: 22.00, nonResident: 128.00, slug: "iowa" },
+    { name: "Kansas", abbr: "KS", resident: 27.50, nonResident: 152.50, slug: "kansas" },
+    { name: "Kentucky", abbr: "KY", resident: 28.54, nonResident: 130.00, slug: "kentucky" },
+    { name: "Louisiana", abbr: "LA", resident: 20.00, nonResident: 150.00, slug: "louisiana" },
+    { name: "Maine", abbr: "ME", resident: 26.00, nonResident: 115.00, slug: "maine" },
+    { name: "Maryland", abbr: "MD", resident: 35.00, nonResident: 120.00, slug: "maryland" },
+    { name: "Massachusetts", abbr: "MA", resident: 40.00, nonResident: 115.00, slug: "massachusetts" },
+    { name: "Michigan", abbr: "MI", resident: 15.00, nonResident: 151.00, slug: "michigan" },
+    { name: "Minnesota", abbr: "MN", resident: 24.00, nonResident: 138.00, slug: "minnesota" },
+    { name: "Mississippi", abbr: "MS", resident: 36.00, nonResident: 200.00, slug: "mississippi" },
+    { name: "Missouri", abbr: "MO", resident: 13.00, nonResident: 127.00, slug: "missouri" },
+    { name: "Montana", abbr: "MT", resident: 10.00, nonResident: 350.00, slug: "montana" },
+    { name: "Nebraska", abbr: "NE", resident: 23.00, nonResident: 133.00, slug: "nebraska" },
+    { name: "Nevada", abbr: "NV", resident: 38.00, nonResident: 170.00, slug: "nevada" },
+    { name: "New Hampshire", abbr: "NH", resident: 32.00, nonResident: 102.00, slug: "new-hampshire" },
+    { name: "New Jersey", abbr: "NJ", resident: 27.50, nonResident: 127.50, slug: "new-jersey" },
+    { name: "New Mexico", abbr: "NM", resident: 25.00, nonResident: 145.00, slug: "new-mexico" },
+    { name: "New York", abbr: "NY", resident: 22.00, nonResident: 100.00, slug: "new-york" },
+    { name: "North Carolina", abbr: "NC", resident: 30.00, nonResident: 100.00, slug: "north-carolina" },
+    { name: "North Dakota", abbr: "ND", resident: 20.00, nonResident: 145.00, slug: "north-dakota" },
+    { name: "Ohio", abbr: "OH", resident: 19.00, nonResident: 125.00, slug: "ohio" },
+    { name: "Oklahoma", abbr: "OK", resident: 25.00, nonResident: 151.00, slug: "oklahoma" },
+    { name: "Oregon", abbr: "OR", resident: 31.50, nonResident: 139.50, slug: "oregon" },
+    { name: "Pennsylvania", abbr: "PA", resident: 20.90, nonResident: 101.90, slug: "pennsylvania" },
+    { name: "Rhode Island", abbr: "RI", resident: 24.00, nonResident: 84.00, slug: "rhode-island" },
+    { name: "South Carolina", abbr: "SC", resident: 25.00, nonResident: 100.00, slug: "south-carolina" },
+    { name: "South Dakota", abbr: "SD", resident: 22.00, nonResident: 127.00, slug: "south-dakota" },
+    { name: "Tennessee", abbr: "TN", resident: 30.00, nonResident: 100.00, slug: "tennessee" },
+    { name: "Texas", abbr: "TX", resident: 25.00, nonResident: 315.00, slug: "texas" },
+    { name: "Utah", abbr: "UT", resident: 28.00, nonResident: 130.00, slug: "utah" },
+    { name: "Vermont", abbr: "VT", resident: 28.00, nonResident: 124.00, slug: "vermont" },
+    { name: "Virginia", abbr: "VA", resident: 23.00, nonResident: 111.00, slug: "virginia" },
+    { name: "Washington", abbr: "WA", resident: 48.40, nonResident: 207.60, slug: "washington" },
+    { name: "West Virginia", abbr: "WV", resident: 19.00, nonResident: 109.00, slug: "west-virginia" },
+    { name: "Wisconsin", abbr: "WI", resident: 24.00, nonResident: 160.00, slug: "wisconsin" },
+    { name: "Wyoming", abbr: "WY", resident: 12.00, nonResident: 202.00, slug: "wyoming" }
+];
+
+function renderTable(data) {
+    const tbody = document.getElementById('costTableBody');
+    tbody.innerHTML = data.map(s => {
+        const diff = s.nonResident - s.resident;
+        const diffPct = ((diff / s.resident) * 100).toFixed(0);
+        return `<tr>
+            <td class="state-name">${s.name} <span style="color:var(--text-secondary);font-size:12px;">(${s.abbr})</span></td>
+            <td class="price resident">$${s.resident.toFixed(2)}</td>
+            <td class="price non-resident">$${s.nonResident.toFixed(2)}</td>
+            <td class="diff">+$${diff.toFixed(2)} (${diffPct}%)</td>
+            <td><a href="states/${s.slug}-hunting-license.html">View Details &rarr;</a></td>
+        </tr>`;
+    }).join('');
+}
+
+function filterTable(type) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    let filtered = states;
+    if (type === 'cheap') filtered = states.filter(s => s.resident < 25);
+    else if (type === 'mid') filtered = states.filter(s => s.resident >= 25 && s.resident <= 50);
+    else if (type === 'expensive') filtered = states.filter(s => s.resident > 50);
+    renderTable(filtered);
+}
+
+let sortDir = {};
+function sortTable(col) {
+    sortDir[col] = !sortDir[col];
+    const dir = sortDir[col] ? 1 : -1;
+    const sorted = [...states].sort((a, b) => {
+        if (col === 0) return dir * a.name.localeCompare(b.name);
+        if (col === 1) return dir * (a.resident - b.resident);
+        if (col === 2) return dir * (a.nonResident - b.nonResident);
+        if (col === 3) return dir * ((a.nonResident - a.resident) - (b.nonResident - b.resident));
+        return 0;
+    });
+    renderTable(sorted);
+}
+
+// Render top 10 chart
+const top10 = [...states].sort((a, b) => b.nonResident - a.nonResident).slice(0, 10);
+const maxVal = top10[0].nonResident;
+document.getElementById('topChart').innerHTML = top10.map(s => `
+    <div class="chart-bar">
+        <div class="label">${s.name}</div>
+        <div class="bar non-resident" style="width:${(s.nonResident / maxVal * 100)}%;">$${s.nonResident.toFixed(0)}</div>
+    </div>
+`).join('');
+
+renderTable(states);
+</script>
+</body>
+</html>
