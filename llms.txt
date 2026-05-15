@@ -1,0 +1,66 @@
+# Hunting License HQ
+
+Hunting License HQ is the complete guide to hunting licenses in all 50 US states. Compare costs, check requirements, and find where to apply.
+
+## Pages
+
+- Homepage: https://huntinglicensehq.com/ - Complete guide to hunting licenses in all 50 states
+- Cost Comparison: https://huntinglicensehq.com/cost-comparison.html - Compare hunting license costs across all 50 states
+- How to Get a Hunting License: https://huntinglicensehq.com/guides/how-to-get-hunting-license.html - Step-by-step guide
+- Hunter Education Course: https://huntinglicensehq.com/guides/hunter-education-course.html - Everything about hunter certification
+- Resident vs Non-Resident: https://huntinglicensehq.com/guides/resident-vs-non-resident.html - Understanding license differences
+- Age Requirements: https://huntinglicensehq.com/guides/hunting-license-age-requirements.html - Minimum ages by state
+- Free Hunting Licenses: https://huntinglicensehq.com/guides/free-hunting-license.html - Who qualifies for free licenses
+
+## State Pages
+
+- Alabama: https://huntinglicensehq.com/states/alabama-hunting-license.html
+- Alaska: https://huntinglicensehq.com/states/alaska-hunting-license.html
+- Arizona: https://huntinglicensehq.com/states/arizona-hunting-license.html
+- Arkansas: https://huntinglicensehq.com/states/arkansas-hunting-license.html
+- California: https://huntinglicensehq.com/states/california-hunting-license.html
+- Colorado: https://huntinglicensehq.com/states/colorado-hunting-license.html
+- Connecticut: https://huntinglicensehq.com/states/connecticut-hunting-license.html
+- Delaware: https://huntinglicensehq.com/states/delaware-hunting-license.html
+- Florida: https://huntinglicensehq.com/states/florida-hunting-license.html
+- Georgia: https://huntinglicensehq.com/states/georgia-hunting-license.html
+- Hawaii: https://huntinglicensehq.com/states/hawaii-hunting-license.html
+- Idaho: https://huntinglicensehq.com/states/idaho-hunting-license.html
+- Illinois: https://huntinglicensehq.com/states/illinois-hunting-license.html
+- Indiana: https://huntinglicensehq.com/states/indiana-hunting-license.html
+- Iowa: https://huntinglicensehq.com/states/iowa-hunting-license.html
+- Kansas: https://huntinglicensehq.com/states/kansas-hunting-license.html
+- Kentucky: https://huntinglicensehq.com/states/kentucky-hunting-license.html
+- Louisiana: https://huntinglicensehq.com/states/louisiana-hunting-license.html
+- Maine: https://huntinglicensehq.com/states/maine-hunting-license.html
+- Maryland: https://huntinglicensehq.com/states/maryland-hunting-license.html
+- Massachusetts: https://huntinglicensehq.com/states/massachusetts-hunting-license.html
+- Michigan: https://huntinglicensehq.com/states/michigan-hunting-license.html
+- Minnesota: https://huntinglicensehq.com/states/minnesota-hunting-license.html
+- Mississippi: https://huntinglicensehq.com/states/mississippi-hunting-license.html
+- Missouri: https://huntinglicensehq.com/states/missouri-hunting-license.html
+- Montana: https://huntinglicensehq.com/states/montana-hunting-license.html
+- Nebraska: https://huntinglicensehq.com/states/nebraska-hunting-license.html
+- Nevada: https://huntinglicensehq.com/states/nevada-hunting-license.html
+- New Hampshire: https://huntinglicensehq.com/states/new-hampshire-hunting-license.html
+- New Jersey: https://huntinglicensehq.com/states/new-jersey-hunting-license.html
+- New Mexico: https://huntinglicensehq.com/states/new-mexico-hunting-license.html
+- New York: https://huntinglicensehq.com/states/new-york-hunting-license.html
+- North Carolina: https://huntinglicensehq.com/states/north-carolina-hunting-license.html
+- North Dakota: https://huntinglicensehq.com/states/north-dakota-hunting-license.html
+- Ohio: https://huntinglicensehq.com/states/ohio-hunting-license.html
+- Oklahoma: https://huntinglicensehq.com/states/oklahoma-hunting-license.html
+- Oregon: https://huntinglicensehq.com/states/oregon-hunting-license.html
+- Pennsylvania: https://huntinglicensehq.com/states/pennsylvania-hunting-license.html
+- Rhode Island: https://huntinglicensehq.com/states/rhode-island-hunting-license.html
+- South Carolina: https://huntinglicensehq.com/states/south-carolina-hunting-license.html
+- South Dakota: https://huntinglicensehq.com/states/south-dakota-hunting-license.html
+- Tennessee: https://huntinglicensehq.com/states/tennessee-hunting-license.html
+- Texas: https://huntinglicensehq.com/states/texas-hunting-license.html
+- Utah: https://huntinglicensehq.com/states/utah-hunting-license.html
+- Vermont: https://huntinglicensehq.com/states/vermont-hunting-license.html
+- Virginia: https://huntinglicensehq.com/states/virginia-hunting-license.html
+- Washington: https://huntinglicensehq.com/states/washington-hunting-license.html
+- West Virginia: https://huntinglicensehq.com/states/west-virginia-hunting-license.html
+- Wisconsin: https://huntinglicensehq.com/states/wisconsin-hunting-license.html
+- Wyoming: https://huntinglicensehq.com/states/wyoming-hunting-license.html

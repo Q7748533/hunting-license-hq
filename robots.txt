@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://huntinglicensehq.com/sitemap.xml
+
+# Block unnecessary paths
+Disallow: /generate-states.js
